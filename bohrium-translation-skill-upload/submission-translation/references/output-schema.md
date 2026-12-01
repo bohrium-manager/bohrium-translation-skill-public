@@ -73,25 +73,32 @@
 
 ## 6. 双语对照工件（bilingual.md）格式
 
+双语稿由 `scripts/render_bilingual.py` 从 result.json 与可信分段源文自动生成，不手工维护两份源文。每段采用：
+
 ```markdown
-# 论文标题（译文）
+#### 【P001】页 1｜body
 
-> 方向：英→中；术语表见 result.json term_table
+**原文**
 
-## 摘要
-**【原文 P001】** ...原文...
-**【译文 P001】** ...译文...
+...与 segmented_doc.json 完全一致的源文...
 
-## 1 引言
-**【原文 P002】** ...原文...
-**【译文 P002】** ...译文...
+**译文**
+
+...对应译文...
 ```
 
-- 每个段落用 `【原文 para_id】` / `【译文 para_id】` 成对出现，保证可逐段回看。
-- 段号与 result.json 的 `paragraphs[].para_id` 一致。
+- 段号与 result.json 的 `paragraphs[].para_id` 一致，顺序与源文一致。
 - 公式、图表编号、文献引用在译文中原样保留。
+- 每次修改 result.json 后重新渲染；最终 `verify_translation.py` 检查 Markdown 是否漏段。
 
-## 7. 铁律（官方案例约束）
+## 7. 中间产物与质量报告
+
+- `/app/work/segmented_doc.json`：源文件哈希、段号、页码、源文哈希、候选术语与批次。
+- `/app/output/result.json`：唯一业务事实源，逐批原子更新。
+- `/app/output/bilingual.md`：自动渲染的可编辑双语对照稿。
+- `/app/output/qa_report.json`：最终确定性检查的真实错误与警告，不得手工改写为通过。
+
+## 8. 铁律（官方案例约束）
 
 1. **只用包内材料**：只依据实际提供的 PDF；材料没写的明确写「未报告」，不联网补、不用模型自身知识补。
 2. **数字/表头/单位逐字保留**，不擅自换算。

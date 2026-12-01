@@ -24,9 +24,18 @@
 ## 调用方式（Agent 侧）
 
 1. Skill 加载后，Agent 读 `/input/case.json` 与 `/input/task.md`，确定翻译方向与范围。
-2. 用 pdf-text-tool 提取原文；扫描件则走 ocr-tool。
-3. 抽取并锁定术语表 → 按语义边界分段（段号一一对应）→ 逐段翻译（保留数字/单位/公式/引用/否定关系）。
-4. 产出 `/app/output/bilingual.md` 与 `/app/output/result.json`，用 `scripts/check_output.py` 自检。
+2. 运行 `prepare_translation.py` 生成带源文哈希的段落和批次；扫描件则先走 ocr-tool。
+3. 审定并锁定术语表，按 `chunks` 逐批翻译，保留数字、单位、公式、引用与否定关系。
+4. 每批更新 result.json，并用 `render_bilingual.py` 重新生成 bilingual.md。
+5. 最后运行 `verify_translation.py`；硬错误全部修复，警告逐条复核后才能以 answered 交付。
+
+```bash
+python3 /skills/weekly-skill/scripts/prepare_translation.py --input /input
+python3 /skills/weekly-skill/scripts/render_bilingual.py
+python3 /skills/weekly-skill/scripts/verify_translation.py
+```
+
+开发资源的本地合成回归测试：`python3 scripts/self_test.py`。该测试不读取正式案例，也不产生平台成绩。
 
 ## 示意输出（节选）
 

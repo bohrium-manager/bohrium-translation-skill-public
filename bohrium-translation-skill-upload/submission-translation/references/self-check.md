@@ -41,4 +41,8 @@
 - [ ] `result.json` 含 case_id + output_contract 全部字段 + 标准字段。
 - [ ] 字段名与契约逐字一致；不可得字段写 null/空数组而非省略。
 - [ ] 双语对照工件（bilingual.md）已写入 /app/output/ 并在 result.artifact 引用。
-- [ ] JSON 合法（可用 `scripts/check_output.py` 自检）。
+- [ ] JSON 合法（可用 `scripts/check_output.py` 做轻量检查）。
+- [ ] `bilingual.md` 已由 `render_bilingual.py` 重新生成，没有手工复制导致的源文分叉。
+- [ ] `verify_translation.py` 退出码为 0，`qa_report.json` 无硬错误；所有警告已逐条语义复核。
+- [ ] 数字检查为双向对账，译文中也没有新增材料外数字、单位或引用。
+- [ ] 段号顺序、源文内容与 `segmented_doc.json` 完全一致，而非仅数量相同。
