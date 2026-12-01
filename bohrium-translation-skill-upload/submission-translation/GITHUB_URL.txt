@@ -1,2 +1,2 @@
-https://github.com/bohrium-manager/bohrium-translation-skill/tree/main/submission-translation
+https://github.com/bohrium-manager/bohrium-translation-skill-public/tree/main/bohrium-translation-skill-upload/submission-translation
 SKILL.md
