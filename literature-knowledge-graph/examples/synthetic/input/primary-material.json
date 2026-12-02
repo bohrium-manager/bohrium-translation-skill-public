@@ -1,0 +1,12 @@
+{
+  "title": "Synthetic AlphaParser Study",
+  "authors": ["A. Synthetic"],
+  "license": "CC0-1.0",
+  "paragraphs": [
+    {"paragraph_id": "P1", "section": "Methods", "text": "In this synthetic study, we introduce AlphaParser, a rule-based reader for the synthetic BetaSet benchmark."},
+    {"paragraph_id": "P2", "section": "Methods", "text": "We use AlphaParser to extract reaction records from BetaSet and report an extraction F1 of 0.80."},
+    {"paragraph_id": "P3", "section": "Results", "text": "AlphaParser outperforms BaseReader on BetaSet, with F1 values of 0.80 and 0.72, respectively."},
+    {"paragraph_id": "P4", "section": "Methods", "text": "The authors use SharedSolvent as a generic solvent label in the primary synthetic example."},
+    {"paragraph_id": "P5", "section": "References", "text": "Earlier work by Chen introduced BaseReader."}
+  ]
+}

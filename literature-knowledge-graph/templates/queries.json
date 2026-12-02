@@ -1,0 +1,8 @@
+{
+  "queries": [
+    {"id":"q1","query_type":"entity_lookup","text":"REPLACE_WITH_REAL_ENTITY","question":"Locate the real entity, its aliases and evidence."},
+    {"id":"q2","query_type":"relation_query","relation":"uses","source":"REPLACE_WITH_REAL_NODE","question":"Find actual relations, directions, conditions and evidence."},
+    {"id":"q3","query_type":"cross_paper_alignment","text":"REPLACE_WITH_REVIEWED_CANDIDATE","question":"Return the reviewed cross-paper decision and two-sided evidence."}
+  ],
+  "_note": "Template only. Replace placeholders with real query specifications; finalize.py executes them against the final graph. Add a separate keep_separate or undetermined alignment query when q3 demonstrates a merge."
+}

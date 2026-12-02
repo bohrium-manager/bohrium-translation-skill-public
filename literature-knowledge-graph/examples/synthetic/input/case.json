@@ -1,0 +1,15 @@
+{
+  "case_id": "synthetic-demo-v2",
+  "title": "Synthetic primary root metadata (belongs only to the primary paper)",
+  "authors": ["Synthetic Root Author"],
+  "output_contract": {
+    "fields": [
+      {"name": "graph", "description": "Evidence-bound graph"},
+      {"name": "queries", "description": "Actually executed queries"},
+      {"name": "entity_alignment", "description": "Reviewed cross-paper decisions"},
+      {"name": "incremental_update", "description": "Primary-to-secondary diff"},
+      {"name": "evidence", "description": "Original paragraph evidence"},
+      {"name": "synthetic_note", "description": "Explicit synthetic-data label"}
+    ]
+  }
+}

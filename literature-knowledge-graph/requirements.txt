@@ -1,0 +1,3 @@
+# Core pipeline: Python 3.9+ standard library only; no pip packages required.
+# Optional real PNG/PDF/SVG preview: matplotlib (preinstalled in the scientific runtime).
+# The test suite uses unittest from the Python standard library.

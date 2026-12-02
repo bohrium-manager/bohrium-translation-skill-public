@@ -1,0 +1,11 @@
+{
+  "title": "Synthetic AlphaParser Follow-up",
+  "authors": ["B. Synthetic"],
+  "license": "CC0-1.0",
+  "paragraphs": [
+    {"paragraph_id": "S1", "section": "Methods", "text": "This synthetic follow-up uses AlphaParser on the same BetaSet benchmark definition."},
+    {"paragraph_id": "S2", "section": "Methods", "text": "Here, SharedSolvent denotes a different synthetic sample prepared under condition S2; it is not the primary sample."},
+    {"paragraph_id": "S3", "section": "Results", "text": "Under condition S2, AlphaParser achieves an extraction F1 of 0.83 on BetaSet."},
+    {"paragraph_id": "S4", "section": "Results", "text": "The secondary synthetic experiment does not evaluate BaseReader."}
+  ]
+}

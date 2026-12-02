@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidenceBoundLiteratureKnowledgeGraphResult",
+  "description": "Reference schema for result.json. The executable validator additionally checks quote-to-paragraph membership, numeric support, output_contract coverage, final-graph query receipts, baseline ID preservation and actual artifacts.",
+  "type": "object",
+  "required": ["case_id", "status", "graph", "entity_alignment", "queries", "incremental_update", "contract_coverage"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["success", "success_with_warnings", "partial", "undetermined", "unable", "refused", "failed"]},
+    "status_detail": {"type": "string"},
+    "graph": {"$ref": "#/definitions/graph"},
+    "entity_alignment": {
+      "type": "object",
+      "required": ["candidates", "merge_decisions", "conflicts"],
+      "properties": {
+        "candidates": {"type": "array", "items": {"$ref": "#/definitions/candidate"}},
+        "merge_decisions": {"type": "array", "items": {"$ref": "#/definitions/decision"}},
+        "conflicts": {"type": "array", "items": {"$ref": "#/definitions/conflict"}}
+      }
+    },
+    "queries": {"type": "array", "minItems": 3, "items": {"$ref": "#/definitions/query"}},
+    "incremental_update": {
+      "type": "object",
+      "required": ["added", "preserved", "removed", "merged", "kept_separate", "undetermined", "conflicts"],
+      "properties": {
+        "added": {"type": "array", "items": {"type": "string"}},
+        "preserved": {"type": "array", "items": {"type": "string"}},
+        "removed": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
+        "merged": {"type": "array", "items": {"$ref": "#/definitions/decision"}},
+        "kept_separate": {"type": "array", "items": {"$ref": "#/definitions/decision"}},
+        "undetermined": {"type": "array", "items": {"$ref": "#/definitions/decision"}},
+        "conflicts": {"type": "array", "items": {"$ref": "#/definitions/conflict"}},
+        "baseline_graph_sha256": {"type": "string"},
+        "final_graph_sha256": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "rejected_relations": {"type": "array", "items": {"type": "object", "required": ["subject", "object", "reason"]}},
+    "uncertainty": {"type": "array", "items": {"type": "object", "required": ["item", "kind", "detail"]}},
+    "change_log": {"type": "array", "items": {"type": "object", "required": ["time", "action", "detail"]}},
+    "contract_coverage": {
+      "type": "object",
+      "required": ["required_fields", "covered", "missing"],
+      "properties": {
+        "required_fields": {"type": "array", "items": {"type": "string"}},
+        "covered": {"type": "array", "items": {"type": "string"}},
+        "missing": {"type": "array", "items": {"type": "string"}, "maxItems": 0}
+      }
+    },
+    "run_meta": {"type": "object"},
+    "artifacts": {"type": "object"}
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "paragraph_id", "quote", "role", "evidence_strength"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "paragraph_id": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "enum": ["author_claim", "citation_attribution"]},
+        "evidence_strength": {"type": "string", "enum": ["direct", "indirect"]}
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "identity_key", "type", "entity_level", "name", "canonical_name", "sources"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "identity_key": {"type": "string"},
+        "type": {"type": "string", "enum": ["researcher", "material", "method", "task", "metric", "conclusion"]},
+        "entity_level": {"type": "string", "enum": ["concept", "instance"]},
+        "name": {"type": "string", "minLength": 1},
+        "canonical_name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "absorbed_ids": {"type": "array", "items": {"type": "string"}},
+        "disambiguator": {"type": "string"},
+        "definition": {"type": "string"},
+        "attributes": {"type": "object"},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/evidence"}},
+        "uncertainty": {"type": "string"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "type", "source", "target", "direction", "condition", "claim_key", "sources", "negated"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["uses", "compares", "outperforms", "supports", "contradicts"]},
+        "source": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "direction": {"type": "string"},
+        "condition": {"type": "string", "minLength": 1},
+        "claim_key": {"type": "string"},
+        "attributes": {"type": "object"},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/evidence"}},
+        "negated": {"type": "boolean"},
+        "uncertainty": {"type": "string"}
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"$ref": "#/definitions/node"}},
+        "edges": {"type": "array", "items": {"$ref": "#/definitions/edge"}}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["candidate_id", "candidate_a", "candidate_b", "review_status"],
+      "properties": {
+        "candidate_id": {"type": "string"},
+        "candidate_a": {"type": "string"},
+        "candidate_b": {"type": "string"},
+        "name_a": {"type": "string"},
+        "name_b": {"type": "string"},
+        "review_status": {"type": "string", "enum": ["reviewed"]},
+        "decision": {"type": "string", "enum": ["merge", "keep_separate", "undetermined"]}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["candidate_a", "candidate_b", "decision", "basis", "evidence"],
+      "properties": {
+        "candidate_a": {"type": "string"},
+        "candidate_b": {"type": "string"},
+        "into": {"type": "string"},
+        "decision": {"type": "string", "enum": ["merge", "keep_separate", "undetermined"]},
+        "basis": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "minItems": 2, "items": {"$ref": "#/definitions/evidence"}}
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["item_a", "item_b", "issue", "evidence"],
+      "properties": {
+        "item_a": {"type": "string"},
+        "item_b": {"type": "string"},
+        "issue": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/definitions/evidence"}}
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": ["id", "question", "query_type", "result", "evidence", "undetermined", "execution"],
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "query_type": {"type": "string", "enum": ["entity_lookup", "relation_query", "neighborhood", "cross_paper_alignment", "provenance", "conflict_query"]},
+        "result": {
+          "type": "object",
+          "required": ["nodes", "edges", "answer", "subgraph"],
+          "properties": {
+            "nodes": {"type": "array", "items": {"type": "string"}},
+            "edges": {"type": "array", "items": {"type": "string"}},
+            "answer": {"type": "string"},
+            "subgraph": {"$ref": "#/definitions/graph"}
+          }
+        },
+        "evidence": {"type": "array", "items": {"$ref": "#/definitions/evidence"}},
+        "undetermined": {"type": "array", "items": {"type": "string"}},
+        "execution": {
+          "type": "object",
+          "required": ["status", "engine", "executed_at", "command", "exit_code", "graph_sha256"],
+          "properties": {
+            "status": {"type": "string", "enum": ["executed"]},
+            "engine": {"type": "string"},
+            "executed_at": {"type": "string"},
+            "command": {"type": "string"},
+            "exit_code": {"type": "integer", "const": 0},
+            "graph_sha256": {"type": "string", "minLength": 64},
+            "query_spec_sha256": {"type": "string", "minLength": 64}
+          }
+        }
+      }
+    }
+  }
+}

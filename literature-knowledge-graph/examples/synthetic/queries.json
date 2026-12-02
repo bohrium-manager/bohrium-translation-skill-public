@@ -1,0 +1,8 @@
+{
+  "queries": [
+    {"id":"q1","query_type":"entity_lookup","text":"AlphaParser","question":"Which synthetic entity is named AlphaParser, and what evidence is attached?"},
+    {"id":"q2","query_type":"relation_query","relation":"outperforms","source":"AlphaParser","question":"Which outperforms relations involving AlphaParser are actually present in the final graph?"},
+    {"id":"q3","query_type":"cross_paper_alignment","text":"SharedSolvent","question":"Was the cross-paper SharedSolvent candidate merged or kept separate, and on what two-sided evidence?"},
+    {"id":"q4","query_type":"provenance","target":"r_outperform_primary","question":"What is the exact original evidence for the primary outperforms edge?"}
+  ]
+}

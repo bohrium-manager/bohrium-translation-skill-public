@@ -1,0 +1,22 @@
+{
+  "requested_status": "partial",
+  "status_detail": "Synthetic primary-only baseline used to test stable IDs and incremental update.",
+  "nodes": [
+    {"id":"n_alphaparser_primary","type":"method","entity_level":"concept","name":"AlphaParser","canonical_name":"AlphaParser","aliases":[],"definition":"Synthetic rule-based reader.","sources":[{"source_id":"primary","paragraph_id":"P1","quote":"we introduce AlphaParser","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_betaset_primary","type":"task","entity_level":"concept","name":"BetaSet","canonical_name":"BetaSet","aliases":[],"definition":"Synthetic extraction benchmark.","sources":[{"source_id":"primary","paragraph_id":"P1","quote":"the synthetic BetaSet benchmark","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_basereader","type":"method","entity_level":"concept","name":"BaseReader","canonical_name":"BaseReader","aliases":[],"definition":"Synthetic comparison reader.","sources":[{"source_id":"primary","paragraph_id":"P3","quote":"AlphaParser outperforms BaseReader on BetaSet","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_shared_primary","type":"material","entity_level":"instance","name":"SharedSolvent","canonical_name":"SharedSolvent","disambiguator":"primary-sample","aliases":[],"definition":"Primary-paper synthetic solvent instance.","sources":[{"source_id":"primary","paragraph_id":"P4","quote":"SharedSolvent as a generic solvent label in the primary synthetic example","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_f1_primary","type":"metric","entity_level":"instance","name":"extraction F1 (primary)","canonical_name":"extraction F1","disambiguator":"primary-observation","aliases":[],"definition":"Primary synthetic comparison metrics.","attributes":{"AlphaParser_F1":"0.80","BaseReader_F1":"0.72"},"sources":[{"source_id":"primary","paragraph_id":"P3","quote":"F1 values of 0.80 and 0.72, respectively.","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_claim_primary","type":"conclusion","entity_level":"instance","name":"Primary AlphaParser comparison claim","canonical_name":"Primary AlphaParser comparison claim","aliases":[],"definition":"AlphaParser outperforms BaseReader on BetaSet in the primary synthetic setting.","sources":[{"source_id":"primary","paragraph_id":"P3","quote":"AlphaParser outperforms BaseReader on BetaSet","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"n_chen","type":"researcher","entity_level":"concept","name":"Chen","canonical_name":"Chen","aliases":[],"definition":"Synthetic cited researcher; attribution only.","sources":[{"source_id":"primary","paragraph_id":"P5","quote":"Earlier work by Chen introduced BaseReader.","role":"citation_attribution","evidence_strength":"direct"}]}
+  ],
+  "edges": [
+    {"id":"r_use_primary","type":"uses","source":"n_alphaparser_primary","target":"n_betaset_primary","condition":"primary synthetic extraction setting","claim_key":"primary-use","sources":[{"source_id":"primary","paragraph_id":"P2","quote":"We use AlphaParser to extract reaction records from BetaSet","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"r_outperform_primary","type":"outperforms","source":"n_alphaparser_primary","target":"n_basereader","condition":"F1 on BetaSet, primary synthetic setting","claim_key":"primary-comparison","attributes":{"AlphaParser_F1":"0.80","BaseReader_F1":"0.72"},"sources":[{"source_id":"primary","paragraph_id":"P3","quote":"AlphaParser outperforms BaseReader on BetaSet, with F1 values of 0.80 and 0.72, respectively.","role":"author_claim","evidence_strength":"direct"}]},
+    {"id":"r_support_primary","type":"supports","source":"n_f1_primary","target":"n_claim_primary","condition":"primary synthetic setting","claim_key":"primary-metric-support","sources":[{"source_id":"primary","paragraph_id":"P3","quote":"AlphaParser outperforms BaseReader on BetaSet, with F1 values of 0.80 and 0.72, respectively.","role":"author_claim","evidence_strength":"direct"}]}
+  ],
+  "entity_alignment":{"merge_decisions":[],"conflicts":[]},
+  "rejected_relations":[],
+  "uncertainty":[{"item":"synthetic-data","kind":"missing","detail":"This is a synthetic baseline fixture, not an official case answer."}],
+  "contract_answers":{"synthetic_note":"Synthetic example only; not an official case result."}
+}

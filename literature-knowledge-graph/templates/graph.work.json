@@ -1,0 +1,20 @@
+{
+  "requested_status": "partial",
+  "status_detail": "Extraction pending; replace this note with the real status and limitations.",
+  "incremental_notes": "Describe actual primary-to-secondary additions, merges, kept-separate decisions and conflicts.",
+  "nodes": [],
+  "edges": [],
+  "entity_alignment": {
+    "merge_decisions": [],
+    "conflicts": []
+  },
+  "rejected_relations": [],
+  "uncertainty": [],
+  "contract_answers": {},
+  "_instructions": {
+    "nodes": "Add only real paper entities with type/name/entity_level/sources; use disambiguator for distinct same-name instances.",
+    "edges": "Use only direct author_claim evidence; keep condition and claim_key for paper-specific values.",
+    "merge": "A merge decision requires candidate_a/candidate_b/into/decision/basis and evidence from both papers.",
+    "contract_answers": "Fill every original output_contract field not covered by the canonical graph fields; null is not completion."
+  }
+}

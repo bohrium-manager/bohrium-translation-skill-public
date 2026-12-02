@@ -1,0 +1,7 @@
+{
+  "documents": [
+    {"source_id": "primary", "paragraph_ids": ["P1", "P2", "P3", "P4", "P5"]},
+    {"source_id": "secondary", "paragraph_ids": ["S1", "S2", "S3", "S4"]}
+  ],
+  "note": "Synthetic paragraph index only; evidence is read from each material JSON."
+}

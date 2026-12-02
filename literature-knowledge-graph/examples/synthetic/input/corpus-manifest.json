@@ -1,0 +1,21 @@
+{
+  "documents": [
+    {
+      "source_id": "primary",
+      "title": "Synthetic AlphaParser Study",
+      "authors": ["A. Synthetic"],
+      "source_hash": "20246250f146ce251553b3f1a64b3995b6130e62cd8530472baf9b1d18ae068a",
+      "hash_algorithm": "sha256",
+      "license": "CC0-1.0"
+    },
+    {
+      "source_id": "secondary",
+      "title": "Synthetic AlphaParser Follow-up",
+      "authors": ["B. Synthetic"],
+      "source_hash": "0881ae9533e7d593d23510893143da7d03be20a2c24db5d7d2111b0dddf9df3a",
+      "hash_algorithm": "sha256",
+      "license": "CC0-1.0"
+    }
+  ],
+  "note": "Synthetic demo corpus. No official challenge paper or answer is included."
+}
