@@ -1,0 +1,2 @@
+https://github.com/bohrium-manager/bohrium-translation-skill-public/tree/main/nanopublication-evidence-forge
+SKILL.md

@@ -1,0 +1,116 @@
+{
+  "case": {
+    "case_id": "synthetic-nanopub-v3",
+    "output_contract": {
+      "type": "object",
+      "required": ["case_id", "status", "summary", "sources", "assertions", "evidence", "uncertainty", "change_records", "coverage"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "status": {"type": "string", "enum": ["success", "partial", "unable_to_determine"]},
+        "summary": {"type": "string"},
+        "sources": {"type": "array"},
+        "assertions": {"type": "array"},
+        "evidence": {"type": "array"},
+        "uncertainty": {"type": "array"},
+        "change_records": {"type": "array"},
+        "coverage": {"type": "object"}
+      }
+    }
+  },
+  "source_text": "Synthetic Study of Model Cedar\nA. Example and B. Example. Published 2026. DOI: 10.0000/synthetic-cedar.\n\nResults\n\nModel Cedar reached 92% accuracy on the held-out split.\n\nModel Cedar reduced inference time to 18 ms per example. Model Cedar improved recall to 0.81 on the same split.\n\nPrior work reported 75% accuracy for Model Birch [12].\n\nNo significant difference was observed between Model Cedar and Model Birch on calibration error (p=0.42).\n\nDiscussion\n\nThese results suggest that Model Cedar may generalize to the larger benchmark, which was not evaluated here.\n\nLimitations\n\nThe larger benchmark was not evaluated in this study.",
+  "expected_accepted": 4,
+  "expected_rejected": 5,
+  "draft": {
+    "snapshot_id": "filled-by-selftest",
+    "curator": "urn:agent:synthetic-selftest",
+    "created_at": "2026-01-01T00:00:00+00:00",
+    "sources": [
+      {
+        "source_id": "S1",
+        "fields": {
+          "title": {"value": "Synthetic Study of Model Cedar", "anchor": "S1-U0001", "quote": "Synthetic Study of Model Cedar"},
+          "authors": {"value": ["A. Example", "B. Example"], "anchor": "S1-U0001", "quote": "A. Example and B. Example"},
+          "year": {"value": 2026, "anchor": "S1-U0001", "quote": "Published 2026"},
+          "doi": {"value": "10.0000/synthetic-cedar", "anchor": "S1-U0001", "quote": "10.0000/synthetic-cedar"}
+        }
+      }
+    ],
+    "claims": [
+      {
+        "key": "c01", "status": "reported",
+        "statement": "Model Cedar achieved 92% accuracy on the held-out split.",
+        "subject": {"label": "Model Cedar", "type": "model"},
+        "predicate": "has_value", "object": {"label": "92% accuracy", "value": 92, "unit": "%"},
+        "conditions": ["held-out split"], "polarity": "positive", "modality": "asserted",
+        "origin": "this_work", "evidence_type": "direct_measurement", "source_id": "S1",
+        "evidence": [{"anchor": "S1-U0003", "quote": "Model Cedar reached 92% accuracy on the held-out split.", "role": "support"}],
+        "confidence": {"level": "high", "basis": "The sentence names model, metric, value and evaluation split."}
+      },
+      {
+        "key": "c02", "status": "reported",
+        "statement": "Model Cedar reduced inference time to 18 ms per example.",
+        "subject": "Model Cedar", "predicate": "decreases",
+        "object": {"label": "inference time", "value": 18, "unit": "ms/example"},
+        "conditions": ["inference task in the synthetic study"], "polarity": "positive", "modality": "asserted",
+        "origin": "this_work", "evidence_type": "direct", "source_id": "S1",
+        "evidence": [{"anchor": "S1-U0004", "quote": "Model Cedar reduced inference time to 18 ms per example."}],
+        "confidence": {"level": "high", "basis": "Direct measured latency statement."}
+      },
+      {
+        "key": "c03", "status": "reported",
+        "statement": "Model Cedar improved recall to 0.81 on the held-out split.",
+        "subject": "Model Cedar", "predicate": "improves", "object": "recall to 0.81",
+        "conditions": ["held-out split"], "polarity": "positive", "modality": "asserted",
+        "origin": "this_work", "evidence_type": "direct", "source_id": "S1",
+        "evidence": [{"anchor": "S1-U0004", "quote": "Model Cedar improved recall to 0.81 on the same split.", "role": "support"}, {"anchor": "S1-U0003", "quote": "held-out split", "role": "context"}],
+        "confidence": {"level": "high", "basis": "Recall is separated from latency; the context anchor resolves same split."}
+      },
+      {
+        "key": "c04", "status": "reported",
+        "statement": "Model Cedar did not differ significantly from Model Birch on calibration error (p=0.42).",
+        "subject": "Model Cedar", "predicate": "differs_from", "object": "Model Birch on calibration error",
+        "conditions": ["p=0.42"], "polarity": "negative", "modality": "asserted",
+        "origin": "this_work", "evidence_type": "direct", "source_id": "S1",
+        "evidence": [{"anchor": "S1-U0006", "quote": "No significant difference was observed between Model Cedar and Model Birch on calibration error (p=0.42)."}],
+        "confidence": {"level": "high", "basis": "Bounded null result; no claim of general equivalence."}
+      },
+      {
+        "key": "u01", "status": "not_reported",
+        "statement": "Performance on the larger benchmark is not reported.",
+        "reason": "The larger benchmark is named only as unevaluated future work.",
+        "searched": ["Discussion", "Limitations"]
+      },
+      {
+        "key": "bad-anchor", "status": "reported", "statement": "Synthetic bad anchor.",
+        "subject": "X", "predicate": "reports", "object": "Y", "conditions": [],
+        "polarity": "positive", "modality": "asserted", "origin": "this_work", "evidence_type": "direct",
+        "evidence": [{"anchor": "S1-U9999"}], "confidence": {"level": "low", "basis": "negative fixture"}
+      },
+      {
+        "key": "bad-quote", "status": "reported", "statement": "Synthetic bad quote.",
+        "subject": "X", "predicate": "reports", "object": "Y", "conditions": [],
+        "polarity": "positive", "modality": "asserted", "origin": "this_work", "evidence_type": "direct",
+        "evidence": [{"anchor": "S1-U0003", "quote": "This sentence is not present."}], "confidence": {"level": "low", "basis": "negative fixture"}
+      },
+      {
+        "key": "bad-predicate", "status": "reported", "statement": "Synthetic bad predicate.",
+        "subject": "X", "predicate": "makes_better", "object": "Y", "conditions": [],
+        "polarity": "positive", "modality": "asserted", "origin": "this_work", "evidence_type": "direct",
+        "evidence": [{"anchor": "S1-U0003"}], "confidence": {"level": "low", "basis": "negative fixture"}
+      },
+      {
+        "key": "missing-evidence", "status": "reported", "statement": "Synthetic missing evidence.",
+        "subject": "X", "predicate": "reports", "object": "Y", "conditions": [],
+        "polarity": "positive", "modality": "asserted", "origin": "this_work", "evidence_type": "direct",
+        "evidence": [], "confidence": {"level": "low", "basis": "negative fixture"}
+      },
+      {
+        "key": "c01", "status": "reported", "statement": "Duplicate key fixture.",
+        "subject": "X", "predicate": "reports", "object": "Y", "conditions": [],
+        "polarity": "positive", "modality": "asserted", "origin": "this_work", "evidence_type": "direct",
+        "evidence": [{"anchor": "S1-U0003"}], "confidence": {"level": "low", "basis": "negative fixture"}
+      }
+    ],
+    "coverage": {"complete": true, "scope": "All Results claims and the stated larger-benchmark limitation", "gaps": []}
+  }
+}
