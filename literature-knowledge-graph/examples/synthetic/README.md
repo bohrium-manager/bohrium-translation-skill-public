@@ -10,7 +10,6 @@
 - `input/material.json`：段落索引；
 - `input/corpus-manifest.json`：两篇的作者、许可证与实际 SHA-256。
 
-- 
 正式案例运行时若提供 `secondary-publisher.xml`，直接从 `/input` 读取核对；该 XML 不是合成测试依赖，也不重复打包为 Skill 资源。
 
 ## 工作文件
